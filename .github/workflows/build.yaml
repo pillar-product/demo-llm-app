@@ -1,0 +1,15 @@
+name: Build
+
+on:
+  push:
+    branches:
+      - '*'
+    paths-ignore:
+      - 'deployment/**/**'
+
+concurrency:
+  group: build-${{ github.ref_name }}
+
+jobs:
+  build:
+    uses: pillar-security/pillar-gitops/.github/workflows/_build.yaml@main

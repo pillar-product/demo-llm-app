@@ -1,0 +1,6 @@
+dependencies:
+- name: pillar-service
+  repository: oci://440209552436.dkr.ecr.us-east-1.amazonaws.com/charts
+  version: 1.5.1
+digest: sha256:b20021d2cf87f88e6edcef127d7d8f2a330153bec8e550d77993844a18eb1fc8
+generated: "2026-01-29T11:08:31.217948+02:00"

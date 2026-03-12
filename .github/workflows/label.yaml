@@ -1,0 +1,32 @@
+name: Label
+
+on:
+  pull_request:
+  schedule:
+    - cron: "0 0 * * *"
+
+jobs:
+  changed-models:
+    if: github.event_name != 'schedule'
+    uses: pillar-security/pillar-gitops/.github/workflows/_get_changed_files.yaml@main
+    with:
+      matrix-dirs-filter: 'Dockerfile'
+      matrix-always-include: '.github/workflows/build.yaml'
+
+  assign-feature-env-label:
+    needs: changed-models
+    if: github.event_name != 'schedule'
+    uses: pillar-security/pillar-gitops/.github/workflows/_feature_env_label.yaml@main
+    secrets: inherit
+    with:
+      project: ${{ matrix.dir }}
+    strategy:
+      matrix: ${{ fromJson(needs.changed-models.outputs.matrix) }}
+      fail-fast: false
+
+  cleanup-feature-env-label:
+    if: github.event_name == 'schedule'
+    uses: pillar-security/pillar-gitops/.github/workflows/_feature_env_label.yaml@main
+    secrets: inherit
+    with:
+      delete: true

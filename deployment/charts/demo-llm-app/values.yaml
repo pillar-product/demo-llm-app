@@ -1,0 +1,18 @@
+# Common configuration that is used across all envs
+demo-llm-app:
+  image:
+    repository: 440209552436.dkr.ecr.us-east-1.amazonaws.com/docker/pillar-security/demo-llm-app
+  service:
+    port: 8501
+    targetPort: 8501
+    additionalPorts:
+      - port: 8111
+        targetPort: 8111
+        name: api
+        protocol: TCP
+  startupProbe:
+    enabled: false
+  livenessProbe:
+    enabled: false
+  readinessProbe:
+    enabled: false

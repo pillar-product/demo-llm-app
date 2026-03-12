@@ -1,0 +1,32 @@
+[tool.poetry]
+name = "demo-llm-app"
+version = "0.1.0"
+description = "Demo LLM Application"
+authors = ["Eagle-p <igal@pillar.security>"]
+readme = "README.md"
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.11"
+streamlit = ">=1.31.0"
+openai = "*"
+langchain = ">=0.3.7"
+langchain-openai = "*"
+langchain-community = "*"
+langchainhub = "*"
+beautifulsoup4 = "*"
+python-dotenv = "*"
+PyPDF2 = "*"
+pillar-security = "0.0.9"
+swarm = {git = "https://github.com/openai/swarm.git"}
+tornado = ">=6.5.0"
+fastapi = ">=0.115.12"
+uvicorn = ">=0.34.3"
+agno = ">=1.5.8"
+pydantic = ">=2.11.5"
+scikit-learn = "^1.6.1"
+duckduckgo-search = "^8.0.3"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api" 

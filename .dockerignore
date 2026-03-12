@@ -1,0 +1,9 @@
+.streamlit/secrets
+.aws/
+.github
+.env
+*.db
+__pycache__/
+.git/
+.pytest_cache/
+.coverage

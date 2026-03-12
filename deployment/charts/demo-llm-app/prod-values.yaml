@@ -1,0 +1,32 @@
+demo-llm-app:
+  environment: prod
+  podEnvs:
+    ANALYZER_URL: "http://pillar-analyzer"
+    STREAMLIT_SERVER_BASE_URL_PATH: "/demo"
+  secret:
+    enabled: true
+    secrets:
+      - name: demo-llm-app
+        secretPath: demo-llm-app-prod-secrets
+  podSecrets: demo-llm-app
+  resources:
+    requests:
+      cpu: "512m"
+      memory: "1024Mi"
+    limits:
+      cpu: "1024m"
+      memory: "2048Mi"
+  ingress:
+    public:
+      enabled: true
+      annotations:
+        alb.ingress.kubernetes.io/healthcheck-path: /
+      hosts:
+        - host: "production-demo-app.pillarseclabs.com"
+          paths:
+            - path: /
+              pathType: Prefix
+              port: 8501
+            - path: /api
+              pathType: Prefix
+              port: 8111
